@@ -32,6 +32,10 @@ import type {
   LessonDetail,
   ListVocabParams,
   Module,
+  PracticeConversation,
+  PracticeConversationDetail,
+  PracticeConversationInput,
+  PracticeMessageInput,
   UserProgress,
   VocabCard,
   VocabReviewInput
@@ -1051,5 +1055,370 @@ export const useSelectLanguage = <TError = ErrorType<unknown>,
         TContext
       > => {
       return useMutation(getSelectLanguageMutationOptions(options));
+    }
+
+export const getListPracticeConversationsUrl = () => {
+
+
+
+
+  return `/api/practice/conversations`
+}
+
+/**
+ * @summary List all practice conversations
+ */
+export const listPracticeConversations = async ( options?: RequestInit): Promise<PracticeConversation[]> => {
+
+  return customFetch<PracticeConversation[]>(getListPracticeConversationsUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListPracticeConversationsQueryKey = () => {
+    return [
+    `/api/practice/conversations`
+    ] as const;
+    }
+
+
+export const getListPracticeConversationsQueryOptions = <TData = Awaited<ReturnType<typeof listPracticeConversations>>, TError = ErrorType<unknown>>( options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listPracticeConversations>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListPracticeConversationsQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listPracticeConversations>>> = ({ signal }) => listPracticeConversations({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listPracticeConversations>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListPracticeConversationsQueryResult = NonNullable<Awaited<ReturnType<typeof listPracticeConversations>>>
+export type ListPracticeConversationsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List all practice conversations
+ */
+
+export function useListPracticeConversations<TData = Awaited<ReturnType<typeof listPracticeConversations>>, TError = ErrorType<unknown>>(
+  options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listPracticeConversations>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListPracticeConversationsQueryOptions(options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getCreatePracticeConversationUrl = () => {
+
+
+
+
+  return `/api/practice/conversations`
+}
+
+/**
+ * @summary Start a new AI conversation practice session
+ */
+export const createPracticeConversation = async (practiceConversationInput: PracticeConversationInput, options?: RequestInit): Promise<PracticeConversation> => {
+
+  return customFetch<PracticeConversation>(getCreatePracticeConversationUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(practiceConversationInput)
+  }
+);}
+
+
+
+
+export const getCreatePracticeConversationMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPracticeConversation>>, TError,{data: BodyType<PracticeConversationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createPracticeConversation>>, TError,{data: BodyType<PracticeConversationInput>}, TContext> => {
+
+const mutationKey = ['createPracticeConversation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createPracticeConversation>>, {data: BodyType<PracticeConversationInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  createPracticeConversation(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreatePracticeConversationMutationResult = NonNullable<Awaited<ReturnType<typeof createPracticeConversation>>>
+    export type CreatePracticeConversationMutationBody = BodyType<PracticeConversationInput>
+    export type CreatePracticeConversationMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Start a new AI conversation practice session
+ */
+export const useCreatePracticeConversation = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createPracticeConversation>>, TError,{data: BodyType<PracticeConversationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createPracticeConversation>>,
+        TError,
+        {data: BodyType<PracticeConversationInput>},
+        TContext
+      > => {
+      return useMutation(getCreatePracticeConversationMutationOptions(options));
+    }
+
+export const getGetPracticeConversationUrl = (id: number,) => {
+
+
+
+
+  return `/api/practice/conversations/${id}`
+}
+
+/**
+ * @summary Get a conversation with all messages
+ */
+export const getPracticeConversation = async (id: number, options?: RequestInit): Promise<PracticeConversationDetail> => {
+
+  return customFetch<PracticeConversationDetail>(getGetPracticeConversationUrl(id),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetPracticeConversationQueryKey = (id: number,) => {
+    return [
+    `/api/practice/conversations/${id}`
+    ] as const;
+    }
+
+
+export const getGetPracticeConversationQueryOptions = <TData = Awaited<ReturnType<typeof getPracticeConversation>>, TError = ErrorType<void>>(id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getPracticeConversation>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetPracticeConversationQueryKey(id);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getPracticeConversation>>> = ({ signal }) => getPracticeConversation(id, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: id !== null && id !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getPracticeConversation>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type GetPracticeConversationQueryResult = NonNullable<Awaited<ReturnType<typeof getPracticeConversation>>>
+export type GetPracticeConversationQueryError = ErrorType<void>
+
+
+/**
+ * @summary Get a conversation with all messages
+ */
+
+export function useGetPracticeConversation<TData = Awaited<ReturnType<typeof getPracticeConversation>>, TError = ErrorType<void>>(
+ id: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof getPracticeConversation>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getGetPracticeConversationQueryOptions(id,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+
+export const getDeletePracticeConversationUrl = (id: number,) => {
+
+
+
+
+  return `/api/practice/conversations/${id}`
+}
+
+/**
+ * @summary Delete a practice conversation
+ */
+export const deletePracticeConversation = async (id: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeletePracticeConversationUrl(id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getDeletePracticeConversationMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deletePracticeConversation>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deletePracticeConversation>>, TError,{id: number}, TContext> => {
+
+const mutationKey = ['deletePracticeConversation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deletePracticeConversation>>, {id: number}> = (props) => {
+          const {id} = props ?? {};
+
+          return  deletePracticeConversation(id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeletePracticeConversationMutationResult = NonNullable<Awaited<ReturnType<typeof deletePracticeConversation>>>
+
+    export type DeletePracticeConversationMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Delete a practice conversation
+ */
+export const useDeletePracticeConversation = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deletePracticeConversation>>, TError,{id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deletePracticeConversation>>,
+        TError,
+        {id: number},
+        TContext
+      > => {
+      return useMutation(getDeletePracticeConversationMutationOptions(options));
+    }
+
+export const getSendPracticeMessageUrl = (id: number,) => {
+
+
+
+
+  return `/api/practice/conversations/${id}/messages`
+}
+
+/**
+ * @summary Send a message and get an AI response (SSE stream)
+ */
+export const sendPracticeMessage = async (id: number,
+    practiceMessageInput: PracticeMessageInput, options?: RequestInit): Promise<unknown> => {
+
+  return customFetch<unknown>(getSendPracticeMessageUrl(id),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(practiceMessageInput)
+  }
+);}
+
+
+
+
+export const getSendPracticeMessageMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendPracticeMessage>>, TError,{id: number;data: BodyType<PracticeMessageInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof sendPracticeMessage>>, TError,{id: number;data: BodyType<PracticeMessageInput>}, TContext> => {
+
+const mutationKey = ['sendPracticeMessage'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof sendPracticeMessage>>, {id: number;data: BodyType<PracticeMessageInput>}> = (props) => {
+          const {id,data} = props ?? {};
+
+          return  sendPracticeMessage(id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SendPracticeMessageMutationResult = NonNullable<Awaited<ReturnType<typeof sendPracticeMessage>>>
+    export type SendPracticeMessageMutationBody = BodyType<PracticeMessageInput>
+    export type SendPracticeMessageMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Send a message and get an AI response (SSE stream)
+ */
+export const useSendPracticeMessage = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof sendPracticeMessage>>, TError,{id: number;data: BodyType<PracticeMessageInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof sendPracticeMessage>>,
+        TError,
+        {id: number;data: BodyType<PracticeMessageInput>},
+        TContext
+      > => {
+      return useMutation(getSendPracticeMessageMutationOptions(options));
     }
 

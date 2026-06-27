@@ -11,6 +11,7 @@ import ModuleDetail from "@/pages/module-detail";
 import LessonPlayer from "@/pages/lesson-player";
 import VocabBank from "@/pages/vocab-bank";
 import VocabReview from "@/pages/vocab-review";
+import Practice from "@/pages/practice";
 
 const queryClient = new QueryClient();
 
@@ -24,6 +25,7 @@ function Router() {
       <Route path="/lessons/:lessonId" component={LessonPlayer} />
       <Route path="/vocab" component={VocabBank} />
       <Route path="/vocab/review" component={VocabReview} />
+      <Route path="/practice" component={Practice} />
       <Route component={NotFound} />
     </Switch>
   );

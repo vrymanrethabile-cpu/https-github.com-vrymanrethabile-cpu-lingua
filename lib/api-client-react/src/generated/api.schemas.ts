@@ -189,6 +189,38 @@ export interface LanguageSelectionInput {
   languageId: number;
 }
 
+export interface PracticeConversation {
+  id: number;
+  languageName: string;
+  scenario: string;
+  createdAt: string;
+}
+
+export interface PracticeConversationInput {
+  languageName: string;
+  scenario: string;
+}
+
+export interface PracticeMessage {
+  id: number;
+  conversationId: number;
+  role: string;
+  content: string;
+  createdAt: string;
+}
+
+export interface PracticeConversationDetail {
+  id: number;
+  languageName: string;
+  scenario: string;
+  createdAt: string;
+  messages: PracticeMessage[];
+}
+
+export interface PracticeMessageInput {
+  content: string;
+}
+
 export type ListVocabParams = {
 languageId?: number;
 };

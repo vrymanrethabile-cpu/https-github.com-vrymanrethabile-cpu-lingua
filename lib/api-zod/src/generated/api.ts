@@ -317,3 +317,77 @@ export const SelectLanguageResponse = zod.object({
 })
 
 
+/**
+ * @summary List all practice conversations
+ */
+export const ListPracticeConversationsResponseItem = zod.object({
+  "id": zod.number(),
+  "languageName": zod.string(),
+  "scenario": zod.string(),
+  "createdAt": zod.string()
+})
+export const ListPracticeConversationsResponse = zod.array(ListPracticeConversationsResponseItem)
+
+
+/**
+ * @summary Start a new AI conversation practice session
+ */
+export const CreatePracticeConversationBody = zod.object({
+  "languageName": zod.string(),
+  "scenario": zod.string()
+})
+
+export const CreatePracticeConversationResponse = zod.object({
+  "id": zod.number(),
+  "languageName": zod.string(),
+  "scenario": zod.string(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Get a conversation with all messages
+ */
+export const GetPracticeConversationParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const GetPracticeConversationResponse = zod.object({
+  "id": zod.number(),
+  "languageName": zod.string(),
+  "scenario": zod.string(),
+  "createdAt": zod.string(),
+  "messages": zod.array(zod.object({
+  "id": zod.number(),
+  "conversationId": zod.number(),
+  "role": zod.string(),
+  "content": zod.string(),
+  "createdAt": zod.string()
+}))
+})
+
+
+/**
+ * @summary Delete a practice conversation
+ */
+export const DeletePracticeConversationParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const DeletePracticeConversationResponse = zod.void()
+
+
+/**
+ * @summary Send a message and get an AI response (SSE stream)
+ */
+export const SendPracticeMessageParams = zod.object({
+  "id": zod.coerce.number()
+})
+
+export const SendPracticeMessageBody = zod.object({
+  "content": zod.string()
+})
+
+export const SendPracticeMessageResponse = zod.unknown()
+
+

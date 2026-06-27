@@ -19,6 +19,8 @@ tags:
     description: Grammar and quiz exercises
   - name: progress
     description: User progress and stats
+  - name: practice
+    description: AI conversation practice
 
 paths:
   /healthz:
@@ -272,6 +274,95 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/UserProgress"
+
+  /practice/conversations:
+    get:
+      operationId: listPracticeConversations
+      tags: [practice]
+      summary: List all practice conversations
+      responses:
+        "200":
+          description: List of conversations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PracticeConversation"
+    post:
+      operationId: createPracticeConversation
+      tags: [practice]
+      summary: Start a new AI conversation practice session
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PracticeConversationInput"
+      responses:
+        "201":
+          description: Created conversation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PracticeConversation"
+
+  /practice/conversations/{id}:
+    get:
+      operationId: getPracticeConversation
+      tags: [practice]
+      summary: Get a conversation with all messages
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Conversation with messages
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PracticeConversationDetail"
+        "404":
+          description: Not found
+    delete:
+      operationId: deletePracticeConversation
+      tags: [practice]
+      summary: Delete a practice conversation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /practice/conversations/{id}/messages:
+    post:
+      operationId: sendPracticeMessage
+      tags: [practice]
+      summary: Send a message and get an AI response (SSE stream)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PracticeMessageInput"
+      responses:
+        "200":
+          description: SSE stream of assistant response chunks
+          content:
+            text/event-stream: {}
 
 components:
   schemas:
@@ -539,3 +630,64 @@ components:
       properties:
         languageId:
           type: integer
+
+    PracticeConversation:
+      type: object
+      required: [id, languageName, scenario, createdAt]
+      properties:
+        id:
+          type: integer
+        languageName:
+          type: string
+        scenario:
+          type: string
+        createdAt:
+          type: string
+
+    PracticeConversationInput:
+      type: object
+      required: [languageName, scenario]
+      properties:
+        languageName:
+          type: string
+        scenario:
+          type: string
+
+    PracticeMessage:
+      type: object
+      required: [id, conversationId, role, content, createdAt]
+      properties:
+        id:
+          type: integer
+        conversationId:
+          type: integer
+        role:
+          type: string
+        content:
+          type: string
+        createdAt:
+          type: string
+
+    PracticeConversationDetail:
+      type: object
+      required: [id, languageName, scenario, createdAt, messages]
+      properties:
+        id:
+          type: integer
+        languageName:
+          type: string
+        scenario:
+          type: string
+        createdAt:
+          type: string
+        messages:
+          type: array
+          items:
+            $ref: "#/components/schemas/PracticeMessage"
+
+    PracticeMessageInput:
+      type: object
+      required: [content]
+      properties:
+        content:
+          type: string

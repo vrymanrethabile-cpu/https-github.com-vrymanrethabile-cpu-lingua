@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { Book, Compass, Home, Settings, Flame } from "lucide-react";
+import { Book, Compass, Home, MessageCircle, Flame } from "lucide-react";
 import { useGetDashboard } from "@workspace/api-client-react";
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -11,6 +11,7 @@ export function Layout({ children }: { children: ReactNode }) {
     { href: "/dashboard", label: "Home", icon: Home },
     { href: "/curriculum", label: "Curriculum", icon: Compass },
     { href: "/vocab", label: "Vocabulary", icon: Book },
+    { href: "/practice", label: "Practice", icon: MessageCircle },
   ];
 
   return (
