@@ -364,6 +364,25 @@ paths:
           content:
             text/event-stream: {}
 
+  /practice/pronunciation:
+    post:
+      operationId: checkPronunciation
+      tags: [practice]
+      summary: Transcribe audio and score pronunciation against a target phrase
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PronunciationInput"
+      responses:
+        "200":
+          description: Pronunciation score and feedback
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PronunciationResult"
+
 components:
   schemas:
     HealthStatus:
@@ -691,3 +710,29 @@ components:
       properties:
         content:
           type: string
+
+    PronunciationInput:
+      type: object
+      required: [targetPhrase, languageName, audioBase64]
+      properties:
+        targetPhrase:
+          type: string
+        languageName:
+          type: string
+        audioBase64:
+          type: string
+
+    PronunciationResult:
+      type: object
+      required: [transcription, score, feedback, corrections]
+      properties:
+        transcription:
+          type: string
+        score:
+          type: integer
+        feedback:
+          type: string
+        corrections:
+          type: array
+          items:
+            type: string

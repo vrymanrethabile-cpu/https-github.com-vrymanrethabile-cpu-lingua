@@ -36,6 +36,8 @@ import type {
   PracticeConversationDetail,
   PracticeConversationInput,
   PracticeMessageInput,
+  PronunciationInput,
+  PronunciationResult,
   UserProgress,
   VocabCard,
   VocabReviewInput
@@ -1420,5 +1422,75 @@ export const useSendPracticeMessage = <TError = ErrorType<unknown>,
         TContext
       > => {
       return useMutation(getSendPracticeMessageMutationOptions(options));
+    }
+
+export const getCheckPronunciationUrl = () => {
+
+
+
+
+  return `/api/practice/pronunciation`
+}
+
+/**
+ * @summary Transcribe audio and score pronunciation against a target phrase
+ */
+export const checkPronunciation = async (pronunciationInput: PronunciationInput, options?: RequestInit): Promise<PronunciationResult> => {
+
+  return customFetch<PronunciationResult>(getCheckPronunciationUrl(),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(pronunciationInput)
+  }
+);}
+
+
+
+
+export const getCheckPronunciationMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof checkPronunciation>>, TError,{data: BodyType<PronunciationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof checkPronunciation>>, TError,{data: BodyType<PronunciationInput>}, TContext> => {
+
+const mutationKey = ['checkPronunciation'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof checkPronunciation>>, {data: BodyType<PronunciationInput>}> = (props) => {
+          const {data} = props ?? {};
+
+          return  checkPronunciation(data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CheckPronunciationMutationResult = NonNullable<Awaited<ReturnType<typeof checkPronunciation>>>
+    export type CheckPronunciationMutationBody = BodyType<PronunciationInput>
+    export type CheckPronunciationMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Transcribe audio and score pronunciation against a target phrase
+ */
+export const useCheckPronunciation = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof checkPronunciation>>, TError,{data: BodyType<PronunciationInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof checkPronunciation>>,
+        TError,
+        {data: BodyType<PronunciationInput>},
+        TContext
+      > => {
+      return useMutation(getCheckPronunciationMutationOptions(options));
     }
 

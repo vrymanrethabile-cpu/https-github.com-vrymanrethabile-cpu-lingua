@@ -28,6 +28,8 @@ export * from './practiceConversationDetail';
 export * from './practiceConversationInput';
 export * from './practiceMessage';
 export * from './practiceMessageInput';
+export * from './pronunciationInput';
+export * from './pronunciationResult';
 export * from './userProgress';
 export * from './vocabCard';
 export * from './vocabReviewInput';

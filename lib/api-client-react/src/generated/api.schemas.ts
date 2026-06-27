@@ -221,6 +221,19 @@ export interface PracticeMessageInput {
   content: string;
 }
 
+export interface PronunciationInput {
+  targetPhrase: string;
+  languageName: string;
+  audioBase64: string;
+}
+
+export interface PronunciationResult {
+  transcription: string;
+  score: number;
+  feedback: string;
+  corrections: string[];
+}
+
 export type ListVocabParams = {
 languageId?: number;
 };

@@ -391,3 +391,20 @@ export const SendPracticeMessageBody = zod.object({
 export const SendPracticeMessageResponse = zod.unknown()
 
 
+/**
+ * @summary Transcribe audio and score pronunciation against a target phrase
+ */
+export const CheckPronunciationBody = zod.object({
+  "targetPhrase": zod.string(),
+  "languageName": zod.string(),
+  "audioBase64": zod.string()
+})
+
+export const CheckPronunciationResponse = zod.object({
+  "transcription": zod.string(),
+  "score": zod.number(),
+  "feedback": zod.string(),
+  "corrections": zod.array(zod.string())
+})
+
+
