@@ -1,22 +1,31 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Lingua language learning API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: languages
+    description: Available languages
+  - name: curriculum
+    description: Modules and lessons
+  - name: vocabulary
+    description: Vocabulary flashcards
+  - name: exercises
+    description: Grammar and quiz exercises
+  - name: progress
+    description: User progress and stats
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +33,246 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /languages:
+    get:
+      operationId: listLanguages
+      tags: [languages]
+      summary: List all available languages
+      responses:
+        "200":
+          description: List of languages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Language"
+
+  /languages/{languageId}/modules:
+    get:
+      operationId: listModules
+      tags: [curriculum]
+      summary: Get the 3-month curriculum modules for a language
+      parameters:
+        - name: languageId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of curriculum modules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Module"
+
+  /modules/{moduleId}/lessons:
+    get:
+      operationId: listLessons
+      tags: [curriculum]
+      summary: Get all lessons in a module
+      parameters:
+        - name: moduleId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of lessons
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Lesson"
+
+  /lessons/{lessonId}:
+    get:
+      operationId: getLesson
+      tags: [curriculum]
+      summary: Get a lesson with its vocab and exercises
+      parameters:
+        - name: lessonId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Lesson detail
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LessonDetail"
+        "404":
+          description: Not found
+
+  /vocab:
+    get:
+      operationId: listVocab
+      tags: [vocabulary]
+      summary: List all vocab cards for the user's selected language
+      parameters:
+        - name: languageId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Vocab cards
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/VocabCard"
+
+  /vocab/due:
+    get:
+      operationId: getDueVocab
+      tags: [vocabulary]
+      summary: Get vocab cards due for review today (spaced repetition)
+      parameters:
+        - name: languageId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Due vocab cards
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/VocabCard"
+
+  /vocab/{vocabId}/review:
+    post:
+      operationId: reviewVocab
+      tags: [vocabulary]
+      summary: Record a vocab card review result
+      parameters:
+        - name: vocabId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VocabReviewInput"
+      responses:
+        "200":
+          description: Updated vocab card
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VocabCard"
+
+  /exercises/{exerciseId}/submit:
+    post:
+      operationId: submitExercise
+      tags: [exercises]
+      summary: Submit an answer to an exercise
+      parameters:
+        - name: exerciseId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExerciseSubmission"
+      responses:
+        "200":
+          description: Result of the submission
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ExerciseResult"
+
+  /progress:
+    get:
+      operationId: getProgress
+      tags: [progress]
+      summary: Get overall user progress
+      responses:
+        "200":
+          description: User progress
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProgress"
+
+  /progress/complete-lesson:
+    post:
+      operationId: completeLesson
+      tags: [progress]
+      summary: Mark a lesson as complete and award XP
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LessonCompletionInput"
+      responses:
+        "200":
+          description: Updated progress
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProgress"
+
+  /progress/dashboard:
+    get:
+      operationId: getDashboard
+      tags: [progress]
+      summary: Get dashboard summary (streak, XP, weekly activity, module progress)
+      responses:
+        "200":
+          description: Dashboard data
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dashboard"
+
+  /progress/select-language:
+    post:
+      operationId: selectLanguage
+      tags: [progress]
+      summary: Select or switch the language being learned
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LanguageSelectionInput"
+      responses:
+        "200":
+          description: Updated progress
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProgress"
+
 components:
   schemas:
     HealthStatus:
@@ -31,6 +280,262 @@ components:
       properties:
         status:
           type: string
-      required:
-        - status
+      required: [status]
 
+    Language:
+      type: object
+      required: [id, name, nativeName, flag, difficulty, speakerCount]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        nativeName:
+          type: string
+        flag:
+          type: string
+        difficulty:
+          type: string
+          enum: [easy, medium, hard, very_hard]
+        speakerCount:
+          type: string
+        description:
+          type: ["string", "null"]
+
+    Module:
+      type: object
+      required: [id, languageId, title, description, monthNumber, weekNumber, orderIndex, lessonCount, xpReward]
+      properties:
+        id:
+          type: integer
+        languageId:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        monthNumber:
+          type: integer
+        weekNumber:
+          type: integer
+        orderIndex:
+          type: integer
+        lessonCount:
+          type: integer
+        xpReward:
+          type: integer
+        completedLessons:
+          type: integer
+        isUnlocked:
+          type: boolean
+
+    Lesson:
+      type: object
+      required: [id, moduleId, title, type, orderIndex, xpReward, estimatedMinutes]
+      properties:
+        id:
+          type: integer
+        moduleId:
+          type: integer
+        title:
+          type: string
+        type:
+          type: string
+          enum: [vocabulary, grammar, conversation, listening, reading, review]
+        orderIndex:
+          type: integer
+        xpReward:
+          type: integer
+        estimatedMinutes:
+          type: integer
+        isCompleted:
+          type: boolean
+        isUnlocked:
+          type: boolean
+
+    LessonDetail:
+      type: object
+      required: [id, moduleId, title, type, orderIndex, xpReward, estimatedMinutes, vocabCards, exercises]
+      properties:
+        id:
+          type: integer
+        moduleId:
+          type: integer
+        title:
+          type: string
+        type:
+          type: string
+        orderIndex:
+          type: integer
+        xpReward:
+          type: integer
+        estimatedMinutes:
+          type: integer
+        isCompleted:
+          type: boolean
+        isUnlocked:
+          type: boolean
+        introduction:
+          type: ["string", "null"]
+        vocabCards:
+          type: array
+          items:
+            $ref: "#/components/schemas/VocabCard"
+        exercises:
+          type: array
+          items:
+            $ref: "#/components/schemas/Exercise"
+
+    VocabCard:
+      type: object
+      required: [id, languageId, lessonId, word, translation, pronunciation, exampleSentence, exampleTranslation, reviewLevel, nextReviewAt]
+      properties:
+        id:
+          type: integer
+        languageId:
+          type: integer
+        lessonId:
+          type: integer
+        word:
+          type: string
+        translation:
+          type: string
+        pronunciation:
+          type: ["string", "null"]
+        exampleSentence:
+          type: string
+        exampleTranslation:
+          type: string
+        imageUrl:
+          type: ["string", "null"]
+        reviewLevel:
+          type: integer
+        nextReviewAt:
+          type: string
+
+    VocabReviewInput:
+      type: object
+      required: [result]
+      properties:
+        result:
+          type: string
+          enum: [again, hard, good, easy]
+
+    Exercise:
+      type: object
+      required: [id, lessonId, type, question, options, correctAnswer]
+      properties:
+        id:
+          type: integer
+        lessonId:
+          type: integer
+        type:
+          type: string
+          enum: [multiple_choice, fill_blank, translation, true_false]
+        question:
+          type: string
+        options:
+          type: array
+          items:
+            type: string
+        correctAnswer:
+          type: string
+        hint:
+          type: ["string", "null"]
+        explanation:
+          type: ["string", "null"]
+
+    ExerciseSubmission:
+      type: object
+      required: [answer]
+      properties:
+        answer:
+          type: string
+
+    ExerciseResult:
+      type: object
+      required: [correct, correctAnswer, xpEarned]
+      properties:
+        correct:
+          type: boolean
+        correctAnswer:
+          type: string
+        explanation:
+          type: ["string", "null"]
+        xpEarned:
+          type: integer
+
+    UserProgress:
+      type: object
+      required: [selectedLanguageId, currentStreak, longestStreak, totalXp, totalLessonsCompleted, totalVocabLearned, dailyGoalMinutes, todayMinutes, lastActivityAt]
+      properties:
+        selectedLanguageId:
+          type: ["integer", "null"]
+        currentStreak:
+          type: integer
+        longestStreak:
+          type: integer
+        totalXp:
+          type: integer
+        totalLessonsCompleted:
+          type: integer
+        totalVocabLearned:
+          type: integer
+        dailyGoalMinutes:
+          type: integer
+        todayMinutes:
+          type: integer
+        lastActivityAt:
+          type: ["string", "null"]
+
+    Dashboard:
+      type: object
+      required: [progress, currentLanguage, weeklyActivity, moduleProgress, vocabDueCount, recentXp]
+      properties:
+        progress:
+          $ref: "#/components/schemas/UserProgress"
+        currentLanguage:
+          $ref: "#/components/schemas/Language"
+        weeklyActivity:
+          type: array
+          items:
+            $ref: "#/components/schemas/DayActivity"
+        moduleProgress:
+          type: array
+          items:
+            $ref: "#/components/schemas/Module"
+        vocabDueCount:
+          type: integer
+        recentXp:
+          type: integer
+
+    DayActivity:
+      type: object
+      required: [date, minutesPracticed, xpEarned, lessonsCompleted]
+      properties:
+        date:
+          type: string
+        minutesPracticed:
+          type: integer
+        xpEarned:
+          type: integer
+        lessonsCompleted:
+          type: integer
+
+    LessonCompletionInput:
+      type: object
+      required: [lessonId, minutesSpent]
+      properties:
+        lessonId:
+          type: integer
+        minutesSpent:
+          type: integer
+        xpEarned:
+          type: integer
+
+    LanguageSelectionInput:
+      type: object
+      required: [languageId]
+      properties:
+        languageId:
+          type: integer
