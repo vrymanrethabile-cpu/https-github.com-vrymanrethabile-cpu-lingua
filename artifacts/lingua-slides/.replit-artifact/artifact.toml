@@ -1,0 +1,31 @@
+kind = "slides"
+previewPath = "/lingua-slides/"
+title = "Lingua — Project Overview"
+version = "1.0.0"
+id = "artifacts/lingua-slides"
+router = "path"
+
+[[integratedSkills]]
+name = "slides"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/lingua-slides/" ]
+localPort = 20558
+
+[services.development]
+run = "pnpm --filter @workspace/lingua-slides run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/lingua-slides", "run", "build" ]
+publicDir = "artifacts/lingua-slides/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20558"
+BASE_PATH = "/lingua-slides/"
