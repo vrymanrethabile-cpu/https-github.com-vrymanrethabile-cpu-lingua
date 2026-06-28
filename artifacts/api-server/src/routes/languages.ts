@@ -5,7 +5,7 @@ import { ListLanguagesResponse } from "@workspace/api-zod";
 const router: IRouter = Router();
 
 router.get("/languages", async (req, res): Promise<void> => {
-  const languages = await db.select().from(languagesTable).orderBy(languagesTable.name);
+  const languages = await db.select().from(languagesTable).orderBy(languagesTable.id);
   res.json(ListLanguagesResponse.parse(languages));
 });
 

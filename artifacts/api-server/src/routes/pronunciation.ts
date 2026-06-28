@@ -75,7 +75,7 @@ Scoring guide:
 - 0-39: Needs more practice`;
 
     const completion = await openai.chat.completions.create({
-      model: "gpt-5-mini",
+      model: "gpt-4o-mini",
       max_completion_tokens: 300,
       messages: [{ role: "user", content: prompt }],
       response_format: { type: "json_object" },

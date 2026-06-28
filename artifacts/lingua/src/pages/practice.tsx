@@ -249,6 +249,11 @@ function PronunciationTab() {
                     Analyzing pronunciation…
                   </div>
                 )}
+                {checkPronunciation.isError && (
+                  <p className="text-sm text-destructive bg-destructive/10 border border-destructive/20 rounded-lg px-3 py-2 text-center max-w-xs">
+                    ⚠️ Could not analyze audio. Check your OpenAI API key has sufficient credits.
+                  </p>
+                )}
               </>
             )}
           </div>
@@ -373,6 +378,19 @@ export default function Practice() {
 
     if (!res.body) { setStreaming(false); return; }
 
+    if (!res.ok) {
+      setMessages((prev) => {
+        const updated = [...prev];
+        const last = updated[updated.length - 1];
+        if (last?.role === "assistant") {
+          updated[updated.length - 1] = { ...last, content: "⚠️ Could not reach the AI. Please try again." };
+        }
+        return updated;
+      });
+      setStreaming(false);
+      return;
+    }
+
     const reader = res.body.getReader();
     const decoder = new TextDecoder();
     let buffer = "";
@@ -388,7 +406,16 @@ export default function Practice() {
         try {
           const parsed = JSON.parse(line.slice(6));
           if (parsed.done) break;
-          if (parsed.content) {
+          if (parsed.error) {
+            setMessages((prev) => {
+              const updated = [...prev];
+              const last = updated[updated.length - 1];
+              if (last?.role === "assistant") {
+                updated[updated.length - 1] = { ...last, content: `⚠️ ${parsed.error}` };
+              }
+              return updated;
+            });
+          } else if (parsed.content) {
             setMessages((prev) => {
               const updated = [...prev];
               const last = updated[updated.length - 1];

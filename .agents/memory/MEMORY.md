@@ -1,0 +1,3 @@
+- [OpenAI integration pattern](openai-integration.md) — api-server uses @workspace/integrations-openai-ai-server; re-export helpers (toFile) from that lib, never import openai directly in routes.
+- [SSE streaming error handling](sse-error-handling.md) — wrap OpenAI stream in try/catch; send `data: {"error":"..."}` SSE event on failure so frontend can display it; always end with `data: {"done":true}`.
+- [Language ordering](language-ordering.md) — languages ordered by id (insert order) so seeded languages appear first; first 10 ids have full curriculum.

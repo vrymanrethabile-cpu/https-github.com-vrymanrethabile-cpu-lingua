@@ -168,27 +168,38 @@ Your rules:
 
   let fullResponse = "";
 
-  const stream = await openai.chat.completions.create({
-    model: "gpt-5-mini",
-    max_completion_tokens: 8192,
-    messages: chatMessages,
-    stream: true,
-  });
+  try {
+    const stream = await openai.chat.completions.create({
+      model: "gpt-4o-mini",
+      max_completion_tokens: 800,
+      messages: chatMessages,
+      stream: true,
+    });
 
-  for await (const chunk of stream) {
-    const content = chunk.choices[0]?.delta?.content;
-    if (content) {
-      fullResponse += content;
-      res.write(`data: ${JSON.stringify({ content })}\n\n`);
+    for await (const chunk of stream) {
+      const content = chunk.choices[0]?.delta?.content;
+      if (content) {
+        fullResponse += content;
+        res.write(`data: ${JSON.stringify({ content })}\n\n`);
+      }
     }
-  }
 
-  // Save assistant reply
-  await db.insert(messages).values({
-    conversationId: conv.id,
-    role: "assistant",
-    content: fullResponse,
-  });
+    // Save assistant reply only when we got one
+    if (fullResponse) {
+      await db.insert(messages).values({
+        conversationId: conv.id,
+        role: "assistant",
+        content: fullResponse,
+      });
+    }
+  } catch (err) {
+    req.log.error({ err }, "OpenAI streaming failed");
+    const isQuota = err instanceof Error && err.message.includes("quota");
+    const errorMsg = isQuota
+      ? "Your OpenAI API key has run out of credits. Add billing at platform.openai.com to continue."
+      : "The AI is unavailable right now. Please try again in a moment.";
+    res.write(`data: ${JSON.stringify({ error: errorMsg })}\n\n`);
+  }
 
   res.write(`data: ${JSON.stringify({ done: true })}\n\n`);
   res.end();
