@@ -1,13 +1,12 @@
 import { Router, type IRouter } from "express";
 import { Readable } from "node:stream";
-import { openai } from "@workspace/integrations-openai-ai-server";
-import { PronunciationInput, PronunciationResult } from "@workspace/api-zod";
-import { toFile } from "openai";
+import { openai, toFile } from "@workspace/integrations-openai-ai-server";
+import { CheckPronunciationBody, CheckPronunciationResponse } from "@workspace/api-zod";
 
 const router: IRouter = Router();
 
 router.post("/practice/pronunciation", async (req, res): Promise<void> => {
-  const body = PronunciationInput.safeParse(req.body);
+  const body = CheckPronunciationBody.safeParse(req.body);
   if (!body.success) {
     res.status(400).json({ error: body.error.message });
     return;
@@ -95,7 +94,7 @@ Scoring guide:
   }
 
   res.json(
-    PronunciationResult.parse({ transcription, score, feedback, corrections })
+    CheckPronunciationResponse.parse({ transcription, score, feedback, corrections })
   );
 });
 
