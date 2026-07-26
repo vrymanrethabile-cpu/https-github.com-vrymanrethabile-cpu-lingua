@@ -1,1 +1,138 @@
-[]
+[
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678901",
+    "position": 1,
+    "filepath": "src/pages/slides/Slide01Title.tsx",
+    "title": "Lingua",
+    "description": "Title slide — Lingua language learning platform",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678902",
+    "position": 2,
+    "filepath": "src/pages/slides/Slide02Problem.tsx",
+    "title": "Why learners quit",
+    "description": "The problem — four reasons most language learners give up",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678903",
+    "position": 3,
+    "filepath": "src/pages/slides/Slide03Solution.tsx",
+    "title": "Structure beats motivation",
+    "description": "The solution — three pillars: curriculum, spaced repetition, AI practice",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678904",
+    "position": 4,
+    "filepath": "src/pages/slides/Slide04Curriculum.tsx",
+    "title": "12 weeks. 60 lessons.",
+    "description": "3-month curriculum structure — Month 1 Foundations, Month 2 Daily Life, Month 3 Fluency",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678905",
+    "position": 5,
+    "filepath": "src/pages/slides/Slide05SpacedRep.tsx",
+    "title": "Words that stay learned",
+    "description": "Spaced repetition — 5 review levels, four rating buttons, interval schedule",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678906",
+    "position": 6,
+    "filepath": "src/pages/slides/Slide06AIConversation.tsx",
+    "title": "Real conversations",
+    "description": "AI conversation practice powered by GPT-4o with streaming SSE replies",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678907",
+    "position": 7,
+    "filepath": "src/pages/slides/Slide07Pronunciation.tsx",
+    "title": "Hear the gap. Close it.",
+    "description": "Pronunciation coaching — Whisper transcription + GPT-4o scoring",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678908",
+    "position": 8,
+    "filepath": "src/pages/slides/Slide08Dashboard.tsx",
+    "title": "Progress you can see",
+    "description": "Dashboard — streak, XP, lessons completed, vocab due today",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678909",
+    "position": 9,
+    "filepath": "src/pages/slides/Slide09Languages.tsx",
+    "title": "67 languages",
+    "description": "Full 3-month curriculum for every language in the platform",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678910",
+    "position": 10,
+    "filepath": "src/pages/slides/Slide10TechStack.tsx",
+    "title": "Modern. Contract-first.",
+    "description": "Full tech stack — React/Vite frontend, Node/Express backend, Postgres/Drizzle",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678911",
+    "position": 11,
+    "filepath": "src/pages/slides/Slide11APIDesign.tsx",
+    "title": "OpenAPI-first, end to end",
+    "description": "API design — single YAML spec, generated Zod validators and React Query hooks",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678912",
+    "position": 12,
+    "filepath": "src/pages/slides/Slide12Database.tsx",
+    "title": "PostgreSQL + Drizzle ORM",
+    "description": "Database schema — 8 tables, relationships, Drizzle ORM type safety",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678913",
+    "position": 13,
+    "filepath": "src/pages/slides/Slide13Frontend.tsx",
+    "title": "Seven screens",
+    "description": "Frontend screens — language selection, dashboard, curriculum, lesson player, vocab review, practice",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678914",
+    "position": 14,
+    "filepath": "src/pages/slides/Slide14Numbers.tsx",
+    "title": "By the numbers",
+    "description": "Key metrics — 67 languages, 12 modules, 60 lessons, 5 lesson types",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678915",
+    "position": 15,
+    "filepath": "src/pages/slides/Slide15Roadmap.tsx",
+    "title": "The roadmap ahead",
+    "description": "Roadmap — current features, coming soon, future vision",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678916",
+    "position": 16,
+    "filepath": "src/pages/slides/Slide16Extensible.tsx",
+    "title": "Open. Extensible. Type-safe.",
+    "description": "Architecture statement — OpenAPI contract drives every layer",
+    "speakerNotes": ""
+  },
+  {
+    "id": "c1a2b3d4-e5f6-4789-ab01-cd2345678917",
+    "position": 17,
+    "filepath": "src/pages/slides/Slide17Closing.tsx",
+    "title": "Lingua",
+    "description": "Closing slide — 67 languages, 3 months, no excuses",
+    "speakerNotes": ""
+  }
+]
